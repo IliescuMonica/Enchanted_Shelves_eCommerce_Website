@@ -1,0 +1,232 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Checkout | Enchanted Shelves</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+</head>
+
+<body>
+
+    <!-- Announcement bar -->
+    <div class="announcement">
+        COMPLIMENTARY SHIPPING ON ORDERS OVER €75
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="wrap header-inner">
+
+            <a class="logo" href="{{ url_for('home') }}">
+                ENCHANTED SHELVES
+            </a>
+
+
+            <div class="header-actions">
+
+                {% if current_user.is_authenticated %}
+                    <form action="{{ url_for('logout') }}" method="POST">
+                        <button type="submit">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Account</a>
+                {% endif %}
+
+                <a href="{{ url_for('cart') }}">
+                    Bag <span id="cart-count">{{ cart_count }}</span>
+                </a>
+
+            </div>
+
+            <button
+                class="menu-toggle"
+                aria-label="Open menu"
+                onclick="document.querySelector('.nav').style.display=document.querySelector('.nav').style.display==='flex'?'none':'flex'"
+            >
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="wrap">
+
+        <div class="page-title">
+
+            <div class="crumb">
+                <a href="{{ url_for('home') }}">Home</a> / Checkout
+            </div>
+
+            <h1>Checkout</h1>
+
+        </div>
+
+        <!-- Checkout content -->
+        <section class="content checkout-layout">
+
+            <!-- Shipping details -->
+            <div>
+
+                <h2>Shipping details</h2>
+
+                <form action="{{ url_for('create_checkout_session') }}" method="POST">
+
+                    <div class="field">
+                        <label>Full name</label>
+                        <input
+                            type="text"
+                            name="full_name"
+                            required
+                            placeholder="Full name"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Address</label>
+                        <input
+                            type="text"
+                            name="address"
+                            required
+                            placeholder="Street and number"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>City</label>
+                        <input
+                            type="text"
+                            name="city"
+                            required
+                            placeholder="City"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Postal code</label>
+                        <input
+                            type="text"
+                            name="postal_code"
+                            required
+                            placeholder="Postal code"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Phone number</label>
+                        <input
+                            type="tel"
+                            name="phone"
+                            required
+                            placeholder="Phone Number"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Country</label>
+
+                        <select name="country" required>
+                            {% for country in countries %}
+                                <option value="{{ country }}">{{ country }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+
+                    <button class="btn" type="submit">
+                        Proceed to payment
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Order summary -->
+            <aside>
+
+                <div class="summary">
+                    <h3>Order summary</h3>
+
+                    <div id="checkout-summary">
+                        {% for item in cart_products %}
+                            <div class="summary-row">
+                                <span>
+                                    {{ item["product"]["Product Name"] }}
+                                    × {{ item["quantity"] }}
+                                </span>
+
+                                <span>
+                                    ${{ "%.2f"|format(item["product"]["Price"] * item["quantity"]) }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>${{ "%.2f"|format(subtotal) }}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>
+                            {% if shipping == 0 %}
+                                Free
+                            {% else %}
+                                ${{ "%.2f"|format(shipping) }}
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="wrap">
+
+            <div class="footer-inner">
+
+                <div>
+                    <a class="logo" href="{{ url_for('home') }}">
+                        ENCHANTED SHELVES
+                    </a>
+
+                    <p>
+                        Books, beautiful objects and thoughtful details
+                        for those who find a little magic in every story.
+                    </p>
+                </div>
+
+
+            </div>
+
+            <div class="copyright">
+                © 2026 ENCHANTED SHELVES. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+
+</body>
+</html>

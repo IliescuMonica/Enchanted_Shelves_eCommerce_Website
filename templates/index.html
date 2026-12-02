@@ -1,0 +1,245 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Shop | ENCHANTED SHELVES</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+</head>
+
+<body>
+
+    <div class="announcement">
+        COMPLIMENTARY SHIPPING ON ORDERS OVER $75
+    </div>
+
+    <header class="header">
+        <div class="wrap header-inner">
+
+            <a class="logo" href="{{ url_for('home') }}">
+                ENCHANTED SHELVES
+            </a>
+
+            <div class="header-actions">
+
+                {% if current_user.is_authenticated %}
+
+                    <form action="{{ url_for('logout') }}" method="POST">
+                        <button type="submit">Logout</button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}">Account</a>
+
+                {% endif %}
+
+                <div class="cart-dropdown">
+
+                    <button class="cart-trigger" type="button">
+                        Cart <span id="cart-count">{{cart_count}}</span>
+                    </button>
+
+                    <div class="mini-cart">
+
+                      <h3>Your Cart</h3>
+
+                        {% if not cart_products %}
+
+                            <p>Your bag is currently empty.</p>
+
+                        {% else %}
+
+                            <div class="mini-cart-items">
+
+                                {% for item in cart_products %}
+
+                                    <div class="mini-cart-item">
+
+                                        <img src="{{ item['product']['Product Image'] }}" alt="">
+
+                                        <div class="mini-cart-details">
+                                            <h4>{{ item['product']['Product Name'] }}</h4>
+                                            <p>${{ item['product']['Price'] }}</p>
+                                            <p>Quantity: {{ item['quantity'] }}</p>
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                            <div class="mini-cart-subtotal">
+                                <span>Subtotal</span>
+                                <strong>${{ subtotal }}</strong>
+                            </div>
+
+                        {% endif %}
+
+                        <a href="{{ url_for('cart') }}" class="btn">
+                            View Cart
+                        </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Hero section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    A world beyond the pages
+                </div>
+
+                <h1>
+                    Make room for a little magic.
+                </h1>
+
+                <p>
+                    Books, beautiful objects and thoughtful details for those who find a little magic in every story.
+                </p>
+
+                <a class="btn" href="#shop">
+                    Explore the collection
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4wpTWCLPzWBmyTpiHKj0qUZyhZzi5C3GrZBBtzCahQSoEjg-7ZVJvOCc&s=10"
+                    alt="Minimal home objects">
+            </div>
+
+        </section>
+
+        <!-- Products section -->
+        <section id="shop">
+
+            <div class="section-head">
+
+                <div>
+                    <div class="eyebrow">
+                        The collection
+                    </div>
+
+                    <h2>Shop all products</h2>
+                </div>
+
+                <p>{{ products|length }} considered essentials</p>
+
+            </div>
+
+            <div class="products">
+
+                {% for product in products %}
+
+                <article class="product-card">
+
+                    <a href="{{ url_for('product_detail', product_id=product['id']) }}">
+
+                        <div class="photo">
+
+                            <img
+                                loading="lazy"
+                                src="{{ product['Product Image'] }}"
+                                alt="{{ product['Product Name'] }}">
+
+                           <div class="quick-add">
+                                <form method="POST" action="{{ url_for('add_to_cart') }}">
+                                    <input type="hidden" name="product_id" value="{{ product['id'] }}">
+                                    <button type="submit">
+                                        Add to cart
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+
+                        <div class="category">
+                            {{ product["Product type"] }}
+                        </div>
+
+                        <h3>
+                            {{ product["Product Name"] }}
+                        </h3>
+
+                        <div class="price">
+                            ${{ "%.2f"|format(product["Price"]) }}
+                        </div>
+
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Benefits section -->
+        <section class="benefits">
+
+            <div>
+                <strong>Thoughtful design</strong>
+                <span>Useful pieces, chosen with care</span>
+            </div>
+
+            <div>
+                <strong>Easy delivery</strong>
+                <span>Complimentary over $75</span>
+            </div>
+
+            <div>
+                <strong>Made for everyday</strong>
+                <span>Simple things, lasting value</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="wrap">
+
+            <div class="footer-inner">
+
+                <div>
+
+                    <a class="logo" href="{{ url_for('home') }}">
+                        ENCHANTED SHELVES
+                    </a>
+
+                    <p>
+                        Books, beautiful objects and thoughtful details for those who find a little magic in every story.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 2026 ENCHANTED SHELVES
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

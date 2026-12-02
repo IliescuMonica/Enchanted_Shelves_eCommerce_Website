@@ -1,0 +1,159 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Order Successful | ENCHANTED SHELVES</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+</head>
+
+<body>
+
+    <div class="announcement">
+        COMPLIMENTARY SHIPPING ON ORDERS OVER $75
+    </div>
+
+    <header class="header">
+        <div class="wrap header-inner">
+
+            <a class="logo" href="{{ url_for('home') }}">
+                ENCHANTED SHELVES
+            </a>
+
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="success-page">
+
+
+<div class="success-content">
+
+    <div class="eyebrow">
+        Order confirmation
+    </div>
+
+    <h1>
+        Thank you for your order!
+    </h1>
+
+    <p>
+        Your payment was successful.
+    </p>
+
+    <p>
+        We’re preparing your order and can't wait for you to receive it.
+    </p>
+
+    <div class="order-summary">
+
+        <h2>Order #{{ order.id }}</h2>
+
+        <div class="order-items">
+
+            {% for item in order_items %}
+
+                <div class="order-item">
+
+                    <div class="order-item-info">
+
+                        <h3>{{ item.product_name }}</h3>
+
+                        <p>Quantity: {{ item.quantity }}</p>
+
+                    </div>
+
+                    <div class="order-item-price">
+                        ${{ "%.2f"|format(item.unit_price / 100) }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="order-totals">
+
+            <div class="order-total-row">
+                <span>Subtotal</span>
+                <span>${{ "%.2f"|format(order.subtotal / 100) }}</span>
+            </div>
+
+            <div class="order-total-row">
+                <span>Shipping</span>
+                <span>${{ "%.2f"|format(order.shipping / 100) }}</span>
+            </div>
+
+            <div class="order-total-row grand-total">
+                <span>Total</span>
+                <span>${{ "%.2f"|format(order.total / 100) }}</span>
+            </div>
+
+        </div>
+
+        <div class="delivery-address">
+
+            <h3>Delivery address</h3>
+
+            <p>{{ order.full_name }}</p>
+            <p>{{ order.address }}</p>
+            <p>{{ order.city }}, {{ order.postal_code }}</p>
+            <p>{{ order.country }}</p>
+            <p>{{ order.phone }}</p>
+
+        </div>
+
+    </div>
+
+    <p>
+        Thank you for shopping with ENCHANTED SHELVES.
+    </p>
+
+    <a class="btn" href="{{ url_for('home') }}">
+        Continue Shopping
+    </a>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="wrap">
+
+            <div class="footer-inner">
+
+                <div>
+
+                    <a class="logo" href="{{ url_for('home') }}">
+                        ENCHANTED SHELVES
+                    </a>
+
+                    <p>
+                        Books, beautiful objects and thoughtful details for those who find a little magic in every story.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 ENCHANTED SHELVES
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
