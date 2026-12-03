@@ -495,7 +495,7 @@ def register():
 
         # Hash the password before storing it in the database.
         else:
-            hashed_password = generate_password_hash(password, method='pbkdf2:sha256', salt_length=8)
+            hashed_password = generate_password_hash(password, method='scrypt')
             # Create the new user record.
             new_user = User(
                 email=email,
